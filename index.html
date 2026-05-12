@@ -1,23 +1,27 @@
 <!DOCTYPE html>
-<html lang="fr" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#1b120d" />
-  <title>Cafétéria LPA — Menu Digital</title>
+  <meta name="theme-color" content="#fcfaf8" />
+  <title>Chemex Cafe — Menu Digital</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
+    /* Theme changed to match Chemex_dz Instagram vibe:
+      Light, beige, wooden textures, cozy daylight.
+    */
     :root {
-      --bg: #120c09;
-      --bg-2: #1a120e;
-      --panel: rgba(255, 248, 240, 0.06);
-      --text: #f7eadc;
-      --muted: rgba(247, 234, 220, 0.72);
-      --accent: #d6a85d;
-      --accent-2: #f2d3a0;
-      --shadow: 0 18px 60px rgba(0, 0, 0, 0.42);
+      --bg: #fcfaf8;          /* Off-white / Cream */
+      --bg-2: #f4eee6;        /* Warm Beige */
+      --card-bg: #ffffff;
+      --text: #2c1e16;        /* Dark Espresso */
+      --muted: #7a6353;       /* Light Brown */
+      --accent: #c48b52;      /* Caramel / Wood */
+      --accent-2: #945c26;    /* Dark Caramel */
+      --shadow: 0 12px 40px rgba(44, 30, 22, 0.08);
+      --card-shadow: 0 8px 24px rgba(44, 30, 22, 0.05);
       --maxw: 980px;
     }
 
@@ -27,13 +31,12 @@
       margin: 0;
       font-family: "Cairo", sans-serif;
       background:
-        radial-gradient(1200px 700px at 20% 0%, rgba(214,168,93,0.15), transparent 45%),
-        radial-gradient(900px 500px at 100% 20%, rgba(255,255,255,0.07), transparent 40%),
+        radial-gradient(1200px 700px at 20% 0%, rgba(196, 139, 82, 0.05), transparent 45%),
         linear-gradient(180deg, var(--bg), var(--bg-2));
       color: var(--text);
       min-height: 100vh;
       overflow-x: hidden;
-      padding-bottom: 90px; /* Space for floating cart */
+      padding-bottom: 90px;
     }
 
     .app { max-width: var(--maxw); margin: 0 auto; }
@@ -41,155 +44,162 @@
     /* Topbar */
     .topbar {
       position: sticky; top: 0; z-index: 30;
-      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      background: linear-gradient(180deg, rgba(18,12,9,0.96), rgba(18,12,9,0.72));
-      border-bottom: 1px solid rgba(214,168,93,0.15);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      background: rgba(252, 250, 248, 0.85);
+      border-bottom: 1px solid rgba(196, 139, 82, 0.15);
     }
     .topbar-inner {
-      padding: 16px 18px 14px; display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 18px 14px; display: flex; align-items: center; justify-content: space-between; direction: ltr;
     }
-    .brand .title { font-size: 1.4rem; font-weight: 800; margin: 0; line-height: 1; }
-    .brand .sub { color: var(--muted); font-size: 0.9rem; margin: 0; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo-circle {
+      width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--accent);
+      display: grid; place-items: center; font-weight: 800; font-size: 1.2rem; color: var(--accent);
+      background: #fff;
+    }
+    .brand-text { display: flex; flex-direction: column; }
+    .brand .title { font-size: 1.3rem; font-weight: 800; margin: 0; line-height: 1; letter-spacing: 0.5px; color: var(--text);}
+    .brand .sub { color: var(--muted); font-size: 0.75rem; margin: 4px 0 0; letter-spacing: 1px; text-transform: uppercase;}
     .badge {
-      padding: 8px 14px; border-radius: 999px;
-      background: rgba(214,168,93,0.12); border: 1px solid rgba(214,168,93,0.22);
-      color: var(--accent-2); font-size: 0.85rem; font-weight: 700;
+      padding: 6px 12px; border-radius: 999px;
+      background: rgba(196, 139, 82, 0.1); border: 1px solid rgba(196, 139, 82, 0.2);
+      color: var(--accent-2); font-size: 0.8rem; font-weight: 700; direction: rtl;
     }
 
-    /* Hero */
+    /* Hero - Using their exact Slogan */
     .hero { margin: 14px 14px 0; }
     .hero-card {
-      position: relative; overflow: hidden; border-radius: 30px; min-height: 220px;
-      background: #241913; border: 1px solid rgba(255,255,255,0.08); box-shadow: var(--shadow);
+      position: relative; overflow: hidden; border-radius: 30px; min-height: 250px;
+      background: var(--card-bg); box-shadow: var(--shadow);
     }
     .hero-card::after {
       content: ""; position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(0,0,0,0.05), rgba(0,0,0,0.7));
+      background: linear-gradient(180deg, rgba(44, 30, 22, 0.1), rgba(44, 30, 22, 0.85));
     }
     .hero-card img { width: 100%; height: 100%; object-fit: cover; display: block; position: absolute; }
-    .hero-copy { position: absolute; bottom: 0; z-index: 2; padding: 18px; width: 100%; text-align: right; }
-    .hero-title { margin: 0 0 6px; font-size: 1.5rem; font-weight: 800; line-height: 1.2; }
-    .hero-text { margin: 0; color: rgba(255,255,255,0.9); font-size: 0.95rem; }
+    .hero-copy { position: absolute; bottom: 0; z-index: 2; padding: 20px; width: 100%; text-align: center; }
+    .hero-title { margin: 0 0 8px; font-size: 1.6rem; font-weight: 800; line-height: 1.3; color: #fff; text-transform: uppercase; letter-spacing: 1px;}
+    .hero-text { margin: 0; color: rgba(255,255,255,0.9); font-size: 0.95rem; line-height: 1.5; font-weight: 600;}
 
     /* Tabs */
     .tabs {
       display: flex; gap: 10px; overflow-x: auto; padding: 20px 14px 10px;
-      scrollbar-width: none; -webkit-overflow-scrolling: touch; direction: rtl;
+      scrollbar-width: none; -webkit-overflow-scrolling: touch;
     }
     .tabs::-webkit-scrollbar { display: none; }
     .tab {
-      border: 1px solid rgba(255,255,255,0.08); border-radius: 999px; padding: 10px 18px;
-      background: rgba(255, 248, 240, 0.07); color: var(--text);
+      border: 1px solid rgba(196, 139, 82, 0.2); border-radius: 999px; padding: 10px 20px;
+      background: var(--card-bg); color: var(--muted); box-shadow: 0 2px 8px rgba(0,0,0,0.02);
       font: inherit; font-weight: 700; white-space: nowrap; transition: 0.2s; flex: 0 0 auto; cursor: pointer;
     }
     .tab.active {
-      background: linear-gradient(135deg, rgba(214,168,93,0.28), rgba(214,168,93,0.14));
-      border-color: rgba(214,168,93,0.38); color: #fff3df;
+      background: var(--text);
+      border-color: var(--text); color: #fff;
     }
 
     /* Menu Grid */
-    .menu { display: grid; gap: 12px; padding: 8px 14px 24px; direction: rtl; }
+    .menu { display: grid; gap: 14px; padding: 12px 14px 24px; }
     .item {
-      display: grid; grid-template-columns: 80px 1fr auto; align-items: center; gap: 14px;
-      padding: 12px; border-radius: 24px; border: 1px solid rgba(255,255,255,0.08);
-      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
-      box-shadow: 0 10px 30px rgba(0,0,0,0.18); transition: 0.2s; cursor: pointer;
+      display: grid; grid-template-columns: 90px 1fr auto; align-items: center; gap: 14px;
+      padding: 12px; border-radius: 24px; border: 1px solid rgba(196, 139, 82, 0.1);
+      background: var(--card-bg);
+      box-shadow: var(--card-shadow); transition: 0.2s; cursor: pointer;
     }
     .item:active { transform: scale(0.98); }
     .thumb {
-      width: 80px; height: 80px; border-radius: 20px; overflow: hidden;
-      border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 10px 24px rgba(0,0,0,0.25);
+      width: 90px; height: 90px; border-radius: 20px; overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.05);
     }
     .thumb img { width: 100%; height: 100%; object-fit: cover; }
     .meta { min-width: 0; text-align: right; }
-    .name { margin: 0; font-size: 1.05rem; font-weight: 800; line-height: 1.2; }
-    .desc { margin: 4px 0 0; color: var(--muted); font-size: 0.85rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.4; }
+    .name { margin: 0; font-size: 1.1rem; font-weight: 800; line-height: 1.3; color: var(--text);}
+    .desc { margin: 6px 0 0; color: var(--muted); font-size: 0.85rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.5; }
     
-    .price-action { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
-    .price { margin: 0; color: var(--accent-2); font-weight: 800; font-size: 1.05rem; white-space: nowrap; direction: ltr; }
+    .price-action { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+    .price { margin: 0; color: var(--accent-2); font-weight: 800; font-size: 1.1rem; white-space: nowrap; direction: ltr; }
     
     /* Small Add Button */
     .add-btn {
       width: 36px; height: 36px; border-radius: 50%; border: none;
-      background: rgba(214,168,93,0.2); color: var(--accent-2);
-      font-size: 1.4rem; display: grid; place-items: center; cursor: pointer;
-      border: 1px solid rgba(214,168,93,0.3); transition: 0.2s; padding-bottom: 2px;
+      background: var(--text); color: #fff;
+      font-size: 1.5rem; display: grid; place-items: center; cursor: pointer;
+      transition: 0.2s; padding-bottom: 2px; box-shadow: 0 4px 10px rgba(44,30,22,0.2);
     }
-    .add-btn:active { background: var(--accent); color: #000; transform: scale(0.9); }
+    .add-btn:active { background: var(--accent); transform: scale(0.9); }
 
-    /* Floating Cart Bar */
+    /* Floating Cart Bar - Dark to contrast light theme */
     .floating-cart {
       position: fixed; bottom: 20px; left: 14px; right: 14px; z-index: 40;
-      background: linear-gradient(135deg, var(--accent), #e6c587);
-      color: #1a120e; border-radius: 999px; padding: 16px 20px;
+      background: var(--text);
+      color: #fff; border-radius: 999px; padding: 18px 24px;
       display: flex; align-items: center; justify-content: space-between;
-      box-shadow: 0 10px 40px rgba(214,168,93,0.4); cursor: pointer;
+      box-shadow: 0 10px 40px rgba(44,30,22,0.4); cursor: pointer;
       transform: translateY(150%); transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-      direction: rtl;
     }
     .floating-cart.visible { transform: translateY(0); }
     .cart-right { display: flex; align-items: center; gap: 12px; }
-    .cart-count { background: #1a120e; color: var(--accent); width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 0.95rem; }
-    .cart-label { font-weight: 800; font-size: 1.05rem; }
-    .cart-total { font-weight: 800; font-size: 1.15rem; direction: ltr; }
+    .cart-count { background: var(--accent); color: #fff; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 1rem; }
+    .cart-label { font-weight: 800; font-size: 1.1rem; }
+    .cart-total { font-weight: 800; font-size: 1.2rem; direction: ltr; color: var(--accent); }
 
     /* Modals (Details & Cart) */
     .modal { position: fixed; inset: 0; z-index: 80; opacity: 0; pointer-events: none; transition: 0.3s; }
     .modal.open { opacity: 1; pointer-events: auto; }
-    .backdrop { position: absolute; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+    .backdrop { position: absolute; inset: 0; background: rgba(44,30,22,0.6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
     
     .sheet {
       position: absolute; left: 0; right: 0; bottom: 0; max-width: var(--maxw); margin: 0 auto;
-      border-radius: 30px 30px 0 0; overflow: hidden; background: var(--bg-2);
+      border-radius: 30px 30px 0 0; overflow: hidden; background: var(--bg);
       transform: translateY(100%); transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
       display: flex; flex-direction: column; max-height: 90vh;
     }
     .modal.open .sheet { transform: translateY(0); }
     
-    .sheet-bg { position: absolute; inset: 0; transition: 0.3s; z-index: 0; }
-    .sheet-content { position: relative; z-index: 1; padding: 16px; display: flex; flex-direction: column; overflow-y: auto; direction: rtl; }
+    .sheet-bg { position: absolute; inset: 0; transition: 0.3s; z-index: 0; opacity: 0.15; }
+    .sheet-content { position: relative; z-index: 1; padding: 16px; display: flex; flex-direction: column; overflow-y: auto; }
     
-    .handle { width: 40px; height: 4px; border-radius: 4px; background: rgba(255,255,255,0.3); margin: 0 auto 16px; }
+    .handle { width: 40px; height: 5px; border-radius: 5px; background: rgba(44,30,22,0.15); margin: 0 auto 16px; }
     .close-btn {
-      position: absolute; top: 14px; left: 14px; width: 36px; height: 36px; border-radius: 50%;
-      background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.2); color: #fff;
-      font-size: 1.2rem; border: none; z-index: 10; cursor: pointer; display: grid; place-items: center;
+      position: absolute; top: 14px; left: 14px; width: 38px; height: 38px; border-radius: 50%;
+      background: var(--card-bg); border: 1px solid rgba(0,0,0,0.05); color: var(--text);
+      font-size: 1.2rem; z-index: 10; cursor: pointer; display: grid; place-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.05);
     }
 
     /* Details Modal Specifics */
-    .detail-hero { border-radius: 24px; overflow: hidden; aspect-ratio: 16/11; position: relative; }
+    .detail-hero { border-radius: 24px; overflow: hidden; aspect-ratio: 16/11; position: relative; box-shadow: 0 8px 20px rgba(0,0,0,0.05);}
     .detail-hero img { width: 100%; height: 100%; object-fit: cover; }
-    .detail-body { padding: 20px 4px 80px; text-align: right; }
-    .detail-name { font-size: 1.8rem; font-weight: 800; margin: 0 0 10px; line-height: 1.2; }
-    .detail-desc { color: rgba(255,255,255,0.85); line-height: 1.6; font-size: 1.05rem; margin-top: 15px;}
+    .detail-body { padding: 24px 8px 90px; text-align: right; }
+    .detail-name { font-size: 1.8rem; font-weight: 800; margin: 0 0 10px; line-height: 1.2; color: var(--text); }
+    .detail-desc { color: var(--muted); line-height: 1.7; font-size: 1.05rem; margin-top: 15px;}
     
     /* Big Add to Order Button inside Detail */
     .detail-add-bar {
       position: absolute; bottom: 0; left: 0; right: 0; padding: 16px;
-      background: linear-gradient(0deg, var(--bg-2) 70%, transparent); direction: ltr;
+      background: linear-gradient(0deg, var(--bg) 80%, transparent); direction: ltr;
     }
     .btn-primary {
       width: 100%; padding: 16px; border-radius: 999px; border: none;
-      background: var(--accent); color: #000; font-size: 1.15rem; font-weight: 800;
-      font-family: inherit; cursor: pointer; box-shadow: 0 8px 20px rgba(214,168,93,0.3);
+      background: var(--text); color: #fff; font-size: 1.15rem; font-weight: 800;
+      font-family: inherit; cursor: pointer; box-shadow: 0 8px 20px rgba(44,30,22,0.3);
       display: flex; justify-content: center; gap: 8px; align-items: center;
     }
+    .btn-primary span { color: var(--accent); }
 
     /* Cart Modal Specifics */
-    #cartSheet { background: #120c09; }
-    .cart-header-title { font-size: 1.6rem; font-weight: 800; margin: 0 0 20px; text-align: center; }
+    #cartSheet { background: var(--bg); }
+    .cart-header-title { font-size: 1.6rem; font-weight: 800; margin: 0 0 24px; text-align: center; color: var(--text);}
     .cart-items { display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px; }
-    .c-item { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; padding-bottom: 16px; border-bottom: 1px dashed rgba(255,255,255,0.1); }
-    .c-name { font-size: 1.1rem; font-weight: 700; margin: 0 0 6px; }
-    .c-price { color: var(--accent-2); font-size: 1rem; margin: 0; direction: ltr; text-align: right; }
+    .c-item { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; padding-bottom: 16px; border-bottom: 1px dashed rgba(44,30,22,0.1); }
+    .c-name { font-size: 1.1rem; font-weight: 700; margin: 0 0 6px; color: var(--text);}
+    .c-price { color: var(--accent-2); font-size: 1rem; margin: 0; direction: ltr; text-align: right; font-weight: 700;}
     
-    .qty-controls { display: flex; align-items: center; gap: 16px; background: rgba(255,255,255,0.08); padding: 8px 14px; border-radius: 999px; direction: ltr; }
-    .qty-btn { background: none; border: none; color: var(--accent); font-size: 1.4rem; font-weight: 800; cursor: pointer; padding: 0 4px; display: grid; place-items: center; }
-    .qty-num { font-weight: 800; font-size: 1.1rem; width: 20px; text-align: center; color: #fff; }
+    .qty-controls { display: flex; align-items: center; gap: 16px; background: var(--card-bg); padding: 8px 14px; border-radius: 999px; direction: ltr; border: 1px solid rgba(0,0,0,0.05); box-shadow: 0 4px 10px rgba(0,0,0,0.02);}
+    .qty-btn { background: none; border: none; color: var(--text); font-size: 1.4rem; font-weight: 800; cursor: pointer; padding: 0 4px; display: grid; place-items: center; }
+    .qty-num { font-weight: 800; font-size: 1.1rem; width: 20px; text-align: center; color: var(--text); }
 
-    .cart-receipt { background: rgba(255,255,255,0.03); border-radius: 20px; padding: 18px; border: 1px solid rgba(255,255,255,0.05); }
-    .receipt-row { display: flex; justify-content: space-between; margin-bottom: 10px; color: var(--muted); font-size: 1rem; direction: ltr; }
-    .receipt-total { display: flex; justify-content: space-between; margin-top: 14px; padding-top: 14px; border-top: 1px dashed rgba(255,255,255,0.2); font-size: 1.4rem; font-weight: 800; color: var(--accent); direction: ltr; }
+    .cart-receipt { background: var(--card-bg); border-radius: 20px; padding: 20px; border: 1px solid rgba(0,0,0,0.05); box-shadow: var(--card-shadow); }
+    .receipt-row { display: flex; justify-content: space-between; margin-bottom: 12px; color: var(--muted); font-size: 1rem; direction: ltr; }
+    .receipt-total { display: flex; justify-content: space-between; margin-top: 16px; padding-top: 16px; border-top: 1px dashed rgba(44,30,22,0.15); font-size: 1.4rem; font-weight: 800; color: var(--text); direction: ltr; }
     
     .empty-cart-msg { text-align: center; color: var(--muted); padding: 40px 0; font-size: 1.1rem; }
   </style>
@@ -199,20 +209,23 @@
     <header class="topbar">
       <div class="topbar-inner">
         <div class="brand">
-          <h1 class="title">Cafétéria LPA</h1>
-          <p class="sub">Menu digital • scan & choose</p>
+          <div class="logo-circle">X</div>
+          <div class="brand-text">
+            <h1 class="title">CHEMEX</h1>
+            <p class="sub">Coffee Flavor</p>
+          </div>
         </div>
-        <div class="badge">مرحباً بكم</div>
+        <div class="badge">قهوة مختصة</div>
       </div>
     </header>
 
     <section class="hero">
       <div class="hero-card">
-        <!-- صورة واجهة المقهى الاحترافية -->
-        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=80" alt="Café" />
+        <!-- صورة تعكس الكرواسون والقهوة على طاولة خشبية كما في حسابهم -->
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1200&q=80" alt="Chemex Vibe" />
         <div class="hero-copy">
-          <h2 class="hero-title">قائمة طلبات عصرية.</h2>
-          <p class="hero-text">اختر مشروباتك المفضلة واعرف مجموع طلبك بسهولة.</p>
+          <h2 class="hero-title">Today's Good Mood is Sponsored by Chemex</h2>
+          <p class="hero-text">Your table is waiting, fresh croissants and creamy lattes included 🥐☕</p>
         </div>
       </div>
     </section>
@@ -225,7 +238,7 @@
   <div class="floating-cart" id="floatingCart">
     <div class="cart-right">
       <div class="cart-count" id="floatCount">0</div>
-      <span class="cart-label">الطلبات المختارة</span>
+      <span class="cart-label">عرض الطلبات</span>
     </div>
     <span class="cart-total" id="floatTotal">0 DA</span>
   </div>
@@ -246,7 +259,7 @@
         </div>
         <div class="detail-add-bar">
           <button class="btn-primary" id="detailAddBtn">
-            إضافة للسلة <span id="detailBtnPrice"></span>
+            إضافة للطلب <span id="detailBtnPrice"></span>
           </button>
         </div>
       </div>
@@ -260,32 +273,32 @@
       <div class="sheet-content">
         <div class="handle"></div>
         <button class="close-btn" onclick="closeModals()">×</button>
-        <h2 class="cart-header-title">فاتورة الطلب</h2>
+        <h2 class="cart-header-title">تفاصيل الطلب</h2>
         <div class="cart-items" id="cartItemsList"></div>
         <div class="cart-receipt" id="cartReceiptDiv">
           <div class="receipt-row"><span id="receiptSub">0 DA</span><span>المجموع الفرعي</span></div>
           <div class="receipt-total"><span id="receiptTotal">0 DA</span><span>الإجمالي</span></div>
         </div>
-        <button class="btn-primary" style="margin-top: 20px;" onclick="closeModals()">العودة للقائمة</button>
+        <button class="btn-primary" style="margin-top: 24px;" onclick="closeModals()">متابعة التصفح</button>
       </div>
     </section>
   </div>
 
   <script>
-    // الداتا المصححة: أسماء عربية دقيقة، وصف بالعربي، صور احترافية وتعمل 100%، وأسعار واقعية بالدينار الجزائري.
+    // قائمة مصممة خصيصاً بناءً على صورهم في إنستغرام: كيمكس، لاتيه، كرواسون، وحبوب القهوة
     const MENU_DATA = [
-      { name: "قهوة إسبريسو | Espresso", desc: "جرعة قهوة مركزة وغنية بنكهة البن الأصيل، محضرة بعناية لتعديل مزاجك.", price: "100 DA", category: "مشروبات ساخنة", image: "https://images.unsplash.com/photo-1579992357154-faf4bde95b3d?auto=format&fit=crop&w=800&q=80", themeColor: "#3a2317" },
-      { name: "كابتشينو | Cappuccino", desc: "مزيج مثالي من الإسبريسو القوي مع الحليب المبخر وطبقة غنية من الرغوة الناعمة.", price: "150 DA", category: "مشروبات ساخنة", image: "https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=800&q=80", themeColor: "#5b3926" },
-      { name: "شوكولاتة ساخنة | Chocolat Chaud", desc: "مشروب الشوكولاتة الدافئ واللذيذ، الخيار الأفضل لعشاق المذاق الحلو.", price: "200 DA", category: "مشروبات ساخنة", image: "https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=800&q=80", themeColor: "#4a2c20" },
-      { name: "شاي بالنعناع | Thé à la Menthe", desc: "شاي منعش محضر بأوراق النعناع الطازجة للترويق.", price: "50 DA", category: "مشروبات ساخنة", image: "https://images.unsplash.com/photo-1596450514735-111a2fe02935?auto=format&fit=crop&w=800&q=80", themeColor: "#2c4c3b" },
+      { name: "أداة كيمكس | Chemex Brew", desc: "استخلاص نقي للقهوة المختصة، يبرز حموضة وحلاوة البن الأصيل. (كما في رسمة الدفتر)", price: "450 DA", category: "القهوة المختصة", image: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=800&q=80", themeColor: "#c48b52" },
+      { name: "في 60 | V60 Pour Over", desc: "قهوة مقطرة بعناية لإبراز الإيحاءات الطبيعية في البن المحمص.", price: "400 DA", category: "القهوة المختصة", image: "https://images.unsplash.com/photo-1495474472205-51f750c07c47?auto=format&fit=crop&w=800&q=80", themeColor: "#c48b52" },
       
-      { name: "لاتيه مثلج | Iced Latte", desc: "قهوة إسبريسو ممزوجة مع الحليب البارد وقطع الثلج لانتعاش مضاعف.", price: "200 DA", category: "مشروبات باردة", image: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=800&q=80", themeColor: "#2f4f64" },
-      { name: "موهيتو ليمون ونعناع | Mojito", desc: "مشروب غازي منعش جداً بنكهة الليمون والنعناع الطازج، مثالي لأيام الصيف.", price: "250 DA", category: "مشروبات باردة", image: "https://images.unsplash.com/photo-1551538827-9c037cb4f32a?auto=format&fit=crop&w=800&q=80", themeColor: "#174f4a" },
-      { name: "عصير برتقال | Jus d'Orange", desc: "عصير برتقال طبيعي 100%، معصور طازجاً بدون سكر مضاف.", price: "200 DA", category: "مشروبات باردة", image: "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=800&q=80", themeColor: "#d98c21" },
+      { name: "لاتيه كلاسيك | Creamy Latte", desc: "إسبريسو غني مع حليب مبخر بسلاسة ورسمة لاتيه آرت فنية.", price: "350 DA", category: "مشروبات الإسبريسو", image: "https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=800&q=80", themeColor: "#945c26" },
+      { name: "إسبريسو | Single/Double", desc: "جرعة مركزة من أجود أنواع البن لدينا، لكريما ذهبية وطعم يدوم.", price: "200 DA", category: "مشروبات الإسبريسو", image: "https://images.unsplash.com/photo-1510707577719-ae7c14805e79?auto=format&fit=crop&w=800&q=80", themeColor: "#2c1e16" },
+      { name: "كابيتشينو | Cappuccino", desc: "توازن مثالي بين الإسبريسو ورغوة الحليب الكثيفة.", price: "300 DA", category: "مشروبات الإسبريسو", image: "https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=800&q=80", themeColor: "#945c26" },
       
-      { name: "كرواسون | Croissant", desc: "كرواسون فرنسي هش وطازج مخبوز بالزبدة، يقدم دافئاً.", price: "80 DA", category: "مأكولات خفيفة", image: "https://images.unsplash.com/photo-1549903072-7e6e0bedb7fb?auto=format&fit=crop&w=800&q=80", themeColor: "#c9832f" },
-      { name: "ميل فوي | Mille-feuille", desc: "حلوى الطبقات الهشة محشوة بكريمة الفانيليا الفاخرة.", price: "150 DA", category: "مأكولات خفيفة", image: "https://images.unsplash.com/photo-1571115177098-24edf4c6d3bc?auto=format&fit=crop&w=800&q=80", themeColor: "#d4a373" },
-      { name: "بتي بان بالشوكولاتة | Pain au Chocolat", desc: "عجينة مورقة محشوة بقطع الشوكولاتة الذائبة، المرافقة المثالية لقهوتك.", price: "80 DA", category: "مأكولات خفيفة", image: "https://images.unsplash.com/photo-1608198093002-ad4e005484ec?auto=format&fit=crop&w=800&q=80", themeColor: "#6a3d2a" }
+      { name: "كرواسون طازج | Fresh Croissant", desc: "كرواسون فرنسي هش وطازج مخبوز بالزبدة، يقدم دافئاً على طبق خشبي.", price: "150 DA", category: "مخبوزات وحلويات", image: "https://images.unsplash.com/photo-1555507036-ab794f1d72c6?auto=format&fit=crop&w=800&q=80", themeColor: "#c48b52" },
+      { name: "كرواسون شوكولاتة | Pain au Chocolat", desc: "عجينة مورقة محشوة بقطع الشوكولاتة الذائبة.", price: "180 DA", category: "مخبوزات وحلويات", image: "https://images.unsplash.com/photo-1608198093002-ad4e005484ec?auto=format&fit=crop&w=800&q=80", themeColor: "#7a6353" },
+      
+      { name: "بن أرابيكا برازيلي | Arabica Beans", desc: "كيس حبوب قهوة برازيلية طازجة التحميص للاستخدام المنزلي. (Smooth Arabica)", price: "2500 DA", category: "حبوب القهوة (Retail)", image: "https://images.unsplash.com/photo-1559525839-b184a4d698c7?auto=format&fit=crop&w=800&q=80", themeColor: "#2c1e16" },
+      { name: "بن روبوستا قوي | Bold Robusta", desc: "حبوب قهوة روبوستا قوية التحميص لمحبي المذاق الحاد والكافيين العالي.", price: "2200 DA", category: "حبوب القهوة (Retail)", image: "https://images.unsplash.com/photo-1587734195503-904fca47e0e9?auto=format&fit=crop&w=800&q=80", themeColor: "#2c1e16" }
     ];
 
     let activeCategory = "الكل";
@@ -294,7 +307,7 @@
     const getNumPrice = (str) => parseInt(str.replace(/\D/g, ''), 10);
 
     function renderTabs() {
-      const cats = ["الكل", "مشروبات ساخنة", "مشروبات باردة", "مأكولات خفيفة"];
+      const cats = ["الكل", "القهوة المختصة", "مشروبات الإسبريسو", "مخبوزات وحلويات", "حبوب القهوة (Retail)"];
       document.getElementById("tabs").innerHTML = cats.map(cat => 
         `<button class="tab ${cat === activeCategory ? "active" : ""}" onclick="filterMenu('${cat}')">${cat}</button>`
       ).join("");
@@ -310,7 +323,6 @@
       const menuDiv = document.getElementById("menu");
       menuDiv.innerHTML = MENU_DATA.map((item, index) => {
         if (activeCategory !== "الكل" && item.category !== activeCategory) return "";
-        // إزالة split وعرض الاسم كاملا كما هو في المصفوفة
         return `
           <div class="item" onclick="openDetail(${index})">
             <div class="thumb"><img src="${item.image}" alt=""></div>
@@ -335,7 +347,7 @@
       document.getElementById("detailPrice").textContent = item.price;
       document.getElementById("detailDesc").textContent = item.desc;
       document.getElementById("detailBtnPrice").textContent = `( ${item.price} )`;
-      document.getElementById("detailBg").style.background = `linear-gradient(180deg, ${item.themeColor}, var(--bg-2) 60%)`;
+      document.getElementById("detailBg").style.background = `linear-gradient(180deg, ${item.themeColor}, var(--bg) 60%)`;
       
       document.getElementById("detailAddBtn").onclick = () => {
         updateCart(index, 1);
@@ -385,7 +397,7 @@
         document.getElementById("floatTotal").textContent = totalPrice + " DA";
       } else {
         floatCart.classList.remove("visible");
-        closeModals(); // إغلاق السلة إذا أصبحت فارغة
+        closeModals(); 
       }
     }
 
@@ -434,6 +446,3 @@
   </script>
 </body>
 </html>
-
-
-```
